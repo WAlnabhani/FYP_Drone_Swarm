@@ -1,0 +1,9 @@
+simulation_time_s,alert_number,reporting_drone,estimated_x_m,estimated_y_m,confidence,status,source,coordinate_system,evidence_image
+70.13,1,SAR Drone 2,-2.15,-46.98,0.475,UNVERIFIED_WARM_BODY,THERMAL_BLOB,LOCAL_WEBOTS_XY_METERS,C:\FYP_Drone_Swarm\webots_simulation\results\mission_logs\sar_vehicle_random_victims\thermal_evidence\sar_drone_2_thermal_000070128.jpg
+235.57,2,SAR Drone 3,37.85,1.81,0.774,UNVERIFIED_POSSIBLE_PERSON,RGB_YOLOV8S_FINETUNED,LOCAL_WEBOTS_XY_METERS,C:\FYP_Drone_Swarm\webots_simulation\results\mission_logs\sar_vehicle_random_victims\rgb_evidence\sar_drone_3_000235568.jpg
+282.85,3,SAR Drone 2,-15.67,24.22,0.681,UNVERIFIED_POSSIBLE_PERSON,RGB_YOLOV8S_FINETUNED,LOCAL_WEBOTS_XY_METERS,C:\FYP_Drone_Swarm\webots_simulation\results\mission_logs\sar_vehicle_random_victims\rgb_evidence\sar_drone_2_000282848.jpg
+463.18,4,SAR Drone 3,30.14,38.94,,UNVERIFIED_PHONE_SIGNAL,PHONE_RSSI,LOCAL_WEBOTS_XY_METERS,
+540.15,5,SAR Drone 1,-46.23,12.69,0.176,UNVERIFIED_WARM_BODY,THERMAL_BLOB,LOCAL_WEBOTS_XY_METERS,C:\FYP_Drone_Swarm\webots_simulation\results\mission_logs\sar_vehicle_random_victims\thermal_evidence\sar_drone_1_thermal_000540152.jpg
+639.08,6,SAR Drone 1,-36.52,-2.74,,UNVERIFIED_PHONE_SIGNAL,PHONE_RSSI,LOCAL_WEBOTS_XY_METERS,
+654.2,7,SAR Drone 2,-3.4,-43.48,,UNVERIFIED_PHONE_SIGNAL,PHONE_RSSI,LOCAL_WEBOTS_XY_METERS,
+654.2,8,SAR Drone 1,-50.0,12.38,,UNVERIFIED_PHONE_SIGNAL,PHONE_RSSI,LOCAL_WEBOTS_XY_METERS,

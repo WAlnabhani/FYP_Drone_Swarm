@@ -1,0 +1,10 @@
+{
+  "run_id": "run_202_1793286288",
+  "seed": 202,
+  "created": 1793286288.9972296,
+  "battery_start": {
+    "SAR Drone 1": 25.2,
+    "SAR Drone 2": 87.3,
+    "SAR Drone 3": 98.1
+  }
+}

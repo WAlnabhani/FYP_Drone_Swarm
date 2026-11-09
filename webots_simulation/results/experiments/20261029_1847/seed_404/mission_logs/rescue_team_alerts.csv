@@ -1,0 +1,7 @@
+simulation_time_s,alert_number,reporting_drone,estimated_x_m,estimated_y_m,confidence,status,source,coordinate_system,evidence_image
+62.13,1,SAR Drone 2,-10.89,-38.13,0.686,UNVERIFIED_POSSIBLE_PERSON,RGB_YOLOV8S_FINETUNED,LOCAL_WEBOTS_XY_METERS,C:\FYP_Drone_Swarm\webots_simulation\results\mission_logs\sar_vehicle_random_victims\rgb_evidence\sar_drone_2_000062128.jpg
+92.26,2,SAR Drone 1,-47.44,-37.86,0.776,UNVERIFIED_POSSIBLE_PERSON,RGB_YOLOV8S_FINETUNED,LOCAL_WEBOTS_XY_METERS,C:\FYP_Drone_Swarm\webots_simulation\results\mission_logs\sar_vehicle_random_victims\rgb_evidence\sar_drone_1_000092256.jpg
+155.72,3,SAR Drone 2,10.01,-15.93,0.525,UNVERIFIED_POSSIBLE_PERSON,RGB_YOLOV8S_FINETUNED,LOCAL_WEBOTS_XY_METERS,C:\FYP_Drone_Swarm\webots_simulation\results\mission_logs\sar_vehicle_random_victims\rgb_evidence\sar_drone_2_000155720.jpg
+471.86,4,SAR Drone 1,-37.8,-9.26,0.521,UNVERIFIED_POSSIBLE_PERSON,RGB_YOLOV8S_FINETUNED,LOCAL_WEBOTS_XY_METERS,C:\FYP_Drone_Swarm\webots_simulation\results\mission_logs\sar_vehicle_random_victims\rgb_evidence\sar_drone_1_000471864.jpg
+485.36,5,SAR Drone 3,35.01,16.93,,UNVERIFIED_PHONE_SIGNAL,PHONE_RSSI,LOCAL_WEBOTS_XY_METERS,
+703.09,6,SAR Drone 1,-30.21,8.21,,UNVERIFIED_PHONE_SIGNAL,PHONE_RSSI,LOCAL_WEBOTS_XY_METERS,

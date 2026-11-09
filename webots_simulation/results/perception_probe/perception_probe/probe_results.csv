@@ -1,0 +1,4 @@
+victim,visibility,target_altitude_m,altitude_m,horizontal_offset_m,image_size,boxes,max_confidence,best_rotation_deg,inference_ms_4_rotations,largest_box_px,raw_image,annotated_image
+SAR Victim 1,FULL,10,10.0,0.42,1280x720,0,0.0,0,4470,0,sar_victim_1_full_alt10_raw.jpg,sar_victim_1_full_alt10_yolo.jpg
+SAR Victim 1,FULL,15,14.91,0.27,1280x720,0,0.0,0,1816,0,sar_victim_1_full_alt15_raw.jpg,sar_victim_1_full_alt15_yolo.jpg
+SAR Victim 1,FULL,20,19.91,0.29,1280x720,0,0.0,0,1960,0,sar_victim_1_full_alt20_raw.jpg,sar_victim_1_full_alt20_yolo.jpg

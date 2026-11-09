@@ -1,0 +1,8 @@
+victim,visibility,target_altitude_m,altitude_m,horizontal_offset_m,image_size,boxes,max_confidence,largest_box_px,raw_image,annotated_image
+SAR Victim 1,FULL,5,5.0,0.48,400x240,0,0.0,0,sar_victim_1_full_alt05_raw.jpg,sar_victim_1_full_alt05_yolo.jpg
+SAR Victim 1,FULL,8,7.91,0.32,400x240,0,0.0,0,sar_victim_1_full_alt08_raw.jpg,sar_victim_1_full_alt08_yolo.jpg
+SAR Victim 1,FULL,10,9.91,0.3,400x240,0,0.0,0,sar_victim_1_full_alt10_raw.jpg,sar_victim_1_full_alt10_yolo.jpg
+SAR Victim 1,FULL,15,14.91,0.29,400x240,0,0.0,0,sar_victim_1_full_alt15_raw.jpg,sar_victim_1_full_alt15_yolo.jpg
+SAR Victim 2,FULL,10,10.0,0.24,400x240,0,0.0,0,sar_victim_2_full_alt10_raw.jpg,sar_victim_2_full_alt10_yolo.jpg
+SAR Victim 3,PARTIAL,5,5.0,0.46,400x240,0,0.0,0,sar_victim_3_partial_alt05_raw.jpg,sar_victim_3_partial_alt05_yolo.jpg
+SAR Victim 3,PARTIAL,10,9.91,0.3,400x240,0,0.0,0,sar_victim_3_partial_alt10_raw.jpg,sar_victim_3_partial_alt10_yolo.jpg

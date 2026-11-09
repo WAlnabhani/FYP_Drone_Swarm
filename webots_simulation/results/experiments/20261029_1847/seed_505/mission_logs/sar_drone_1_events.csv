@@ -1,0 +1,25 @@
+time_s,drone,event,details
+0.01,SAR Drone 1,MISSION_PLANNED,sector=1; lanes=9; lane_spacing_m=10.77; footprint_m=12.86x7.24; battery_start=81.7
+1.0,SAR Drone 1,TAKEOFF,battery=81.7
+14.43,SAR Drone 1,TASK_STARTED,task=S1L1; y=-43.07; x=-45.9->-19.4
+115.07,SAR Drone 1,TASK_COMPLETED,task=S1L1
+115.07,SAR Drone 1,TASK_STARTED,task=S1L2; y=-32.3; x=-19.4->-45.9
+151.54,SAR Drone 1,TASK_COMPLETED,task=S1L2
+151.54,SAR Drone 1,TASK_STARTED,task=S1L3; y=-21.53; x=-45.9->-19.4
+186.45,SAR Drone 1,TASK_COMPLETED,task=S1L3
+186.45,SAR Drone 1,TASK_STARTED,task=S1L4; y=-10.77; x=-19.4->-45.9
+222.95,SAR Drone 1,TASK_COMPLETED,task=S1L4
+222.95,SAR Drone 1,TASK_STARTED,task=S1L5; y=0.0; x=-45.9->-19.4
+257.86,SAR Drone 1,TASK_COMPLETED,task=S1L5
+257.86,SAR Drone 1,TASK_STARTED,task=S1L6; y=10.77; x=-19.4->-45.9
+294.38,SAR Drone 1,TASK_COMPLETED,task=S1L6
+294.38,SAR Drone 1,TASK_STARTED,task=S1L7; y=21.53; x=-45.9->-19.4
+329.27,SAR Drone 1,TASK_COMPLETED,task=S1L7
+329.27,SAR Drone 1,TASK_STARTED,task=S1L8; y=32.3; x=-19.4->-45.9
+365.79,SAR Drone 1,TASK_COMPLETED,task=S1L8
+365.79,SAR Drone 1,TASK_STARTED,task=S1L9; y=43.07; x=-45.9->-19.4
+400.7,SAR Drone 1,TASK_COMPLETED,task=S1L9
+400.7,SAR Drone 1,NO_WORK_LEFT,returning to base
+469.18,SAR Drone 1,LANDING_STARTED,battery=51.2
+501.09,SAR Drone 1,LANDED,"xy=(-4.28, -5.48); battery=49.5"
+501.09,SAR Drone 1,MISSION_FINISHED,no tasks left for this drone

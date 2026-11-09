@@ -1,0 +1,66 @@
+{
+  "scenario": "sar_vehicle_random_victims",
+  "purpose": "EVALUATION_ONLY; never read by the drones or the rescue dispatch",
+  "random_seed": 3089632167,
+  "night": true,
+  "placement": "uniform over the search area, lying pose, random heading",
+  "search_area_m": [
+    100.0,
+    100.0
+  ],
+  "battery_start_percent": {
+    "SAR Drone 1": 91.3,
+    "SAR Drone 2": 26.4,
+    "SAR Drone 3": 93.1
+  },
+  "victims": [
+    {
+      "victim": "SAR Victim 1",
+      "visibility": "FULL",
+      "visible_part": "whole_body",
+      "x_m": 9.472,
+      "y_m": -19.491,
+      "heading_deg": -168.0
+    },
+    {
+      "victim": "SAR Victim 2",
+      "visibility": "FULL",
+      "visible_part": "whole_body",
+      "x_m": -15.71,
+      "y_m": 44.277,
+      "heading_deg": 161.8
+    },
+    {
+      "victim": "SAR Victim 3",
+      "visibility": "PARTIAL",
+      "visible_part": "head_and_shoulders",
+      "x_m": -40.287,
+      "y_m": 38.881,
+      "heading_deg": 99.8
+    },
+    {
+      "victim": "SAR Victim 4",
+      "visibility": "PARTIAL",
+      "visible_part": "legs",
+      "x_m": 21.472,
+      "y_m": -7.09,
+      "heading_deg": -94.4
+    },
+    {
+      "victim": "SAR Victim 5",
+      "visibility": "HIDDEN",
+      "visible_part": "none",
+      "x_m": -46.177,
+      "y_m": 29.009,
+      "heading_deg": 18.1
+    },
+    {
+      "victim": "SAR Victim 6",
+      "visibility": "HIDDEN",
+      "visible_part": "none",
+      "x_m": 16.295,
+      "y_m": -46.978,
+      "heading_deg": 113.7
+    }
+  ]
+}

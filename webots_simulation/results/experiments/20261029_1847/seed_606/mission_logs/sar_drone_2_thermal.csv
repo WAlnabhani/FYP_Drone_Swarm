@@ -1,0 +1,3 @@
+time_s,x_m,y_m,blob_area_px,confidence,alert_sent
+245.22,15.69,15.37,584,0.292,1
+249.22,14.36,15.09,2359,1.0,0

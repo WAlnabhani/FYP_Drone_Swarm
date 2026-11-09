@@ -1,0 +1,35 @@
+time_s,drone,event,details
+0.01,SAR Drone 2,MISSION_PLANNED,sector=2; lanes=9; lane_spacing_m=10.77; footprint_m=12.86x7.24; battery_start=26.4
+4.0,SAR Drone 2,TAKEOFF,battery=26.4
+17.43,SAR Drone 2,TASK_STARTED,task=S2L1; y=-43.07; x=-13.9->13.9
+84.18,SAR Drone 2,TASK_COMPLETED,task=S2L1
+84.18,SAR Drone 2,TASK_STARTED,task=S2L2; y=-32.3; x=13.9->-13.9
+121.74,SAR Drone 2,TASK_COMPLETED,task=S2L2
+121.74,SAR Drone 2,TASK_STARTED,task=S2L3; y=-21.53; x=-13.9->13.9
+157.68,SAR Drone 2,TASK_COMPLETED,task=S2L3
+157.68,SAR Drone 2,TASK_STARTED,task=S2L4; y=-10.77; x=13.9->-13.9
+195.31,SAR Drone 2,TASK_COMPLETED,task=S2L4
+195.31,SAR Drone 2,TASK_STARTED,task=S2L5; y=0.0; x=-13.9->13.9
+200.16,SAR Drone 2,LOW_BATTERY,battery=13.7; needed_to_return=13.7
+200.16,SAR Drone 2,TASKS_TRANSFERRED,"to=SAR Drone 1; count=5; ids=S2L5,S2L6,S2L7,S2L8,S2L9"
+211.51,SAR Drone 2,LANDING_STARTED,battery=13.0
+243.43,SAR Drone 2,LANDED,"xy=(0.22, -5.48); battery=11.2"
+243.43,SAR Drone 2,BATTERY_SWAP_STARTED,duration_s=120
+363.43,SAR Drone 2,BATTERY_SWAPPED_SIMULATED,manual swap at the rescue vehicle; battery=100
+365.43,SAR Drone 2,TAKEOFF,battery=100.0
+378.86,SAR Drone 2,WORK_REQUESTED,from=SAR Drone 1; own lanes it holds
+379.53,SAR Drone 2,TASKS_ACCEPTED,"from=SAR Drone 1; count=5; ids=S2L5,S2L6,S2L7,S2L8,S2L9"
+379.53,SAR Drone 2,TASK_STARTED,task=S2L5; y=0.0; x=-13.9->13.9
+415.98,SAR Drone 2,TASK_COMPLETED,task=S2L5
+415.98,SAR Drone 2,TASK_STARTED,task=S2L6; y=10.77; x=13.9->-13.9
+453.59,SAR Drone 2,TASK_COMPLETED,task=S2L6
+453.59,SAR Drone 2,TASK_STARTED,task=S2L7; y=21.53; x=-13.9->13.9
+489.51,SAR Drone 2,TASK_COMPLETED,task=S2L7
+489.51,SAR Drone 2,TASK_STARTED,task=S2L8; y=32.3; x=13.9->-13.9
+527.15,SAR Drone 2,TASK_COMPLETED,task=S2L8
+527.15,SAR Drone 2,TASK_STARTED,task=S2L9; y=43.07; x=-13.9->13.9
+563.09,SAR Drone 2,TASK_COMPLETED,task=S2L9
+563.09,SAR Drone 2,NO_WORK_LEFT,returning to base
+619.9,SAR Drone 2,LANDING_STARTED,battery=83.5
+651.91,SAR Drone 2,LANDED,"xy=(0.22, -5.48); battery=81.7"
+651.91,SAR Drone 2,MISSION_FINISHED,no tasks left for this drone

@@ -1,0 +1,2 @@
+seed,night,mission_end_s,coverage_percent,alerts,correct_alerts,false_alerts,loc_error_mean_m,loc_error_max_m,first_alert_s,full_found,partial_found,hidden_found,rgb_alerts,thermal_alerts,thermal_full,thermal_partial,thermal_hidden,thermal_false_blobs,phone_alerts,phone_correct,phones_located,phone_error_mean_m,lanes_left,battery_swaps,min_separation_m,avoidance,holds,crashes
+3089632167,1,651.9,97.3,6,6,0,0.97,1.48,156,2,2,2,0,4,2,2,0,0,2,2,6,1.06,0,1,5.1,0,1,0

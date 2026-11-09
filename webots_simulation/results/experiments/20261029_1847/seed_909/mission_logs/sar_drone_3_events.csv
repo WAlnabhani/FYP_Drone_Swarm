@@ -1,0 +1,34 @@
+time_s,drone,event,details
+0.01,SAR Drone 3,MISSION_PLANNED,sector=3; lanes=9; lane_spacing_m=10.77; footprint_m=12.86x7.24; battery_start=25.4
+7.0,SAR Drone 3,TAKEOFF,battery=25.4
+20.43,SAR Drone 3,TASK_STARTED,task=S3L1; y=-43.07; x=19.4->45.9
+97.74,SAR Drone 3,TASK_COMPLETED,task=S3L1
+97.74,SAR Drone 3,TASK_STARTED,task=S3L2; y=-32.3; x=45.9->19.4
+134.18,SAR Drone 3,TASK_COMPLETED,task=S3L2
+134.18,SAR Drone 3,TASK_STARTED,task=S3L3; y=-21.53; x=19.4->45.9
+166.98,SAR Drone 3,LOW_BATTERY,battery=15.1; needed_to_return=15.1
+166.98,SAR Drone 3,TASKS_TRANSFERRED,"to=SAR Drone 2; count=7; ids=S3L3-rest,S3L4,S3L5,S3L6,S3L7,S3L8,S3L9"
+221.7,SAR Drone 3,HOLDING,waiting above the pad until the pad area is clear
+233.87,SAR Drone 3,LANDING_STARTED,battery=10.8
+265.88,SAR Drone 3,LANDED,"xy=(4.72, -5.48); battery=9.0"
+265.88,SAR Drone 3,BATTERY_SWAP_STARTED,duration_s=120
+385.88,SAR Drone 3,BATTERY_SWAPPED_SIMULATED,manual swap at the rescue vehicle; battery=100
+387.88,SAR Drone 3,TAKEOFF,battery=100.0
+401.31,SAR Drone 3,WORK_REQUESTED,from=SAR Drone 2; own lanes it holds
+402.21,SAR Drone 3,TASKS_ACCEPTED,"from=SAR Drone 2; count=6; ids=S3L3-rest,S3L4,S3L5,S3L6,S3L7,S3L8"
+402.21,SAR Drone 3,TASK_STARTED,task=S3L3-rest; y=-21.53; x=42.1->45.9
+453.4,SAR Drone 3,TASK_COMPLETED,task=S3L3-rest
+453.4,SAR Drone 3,TASK_STARTED,task=S3L4; y=-10.77; x=45.9->19.4
+489.87,SAR Drone 3,TASK_COMPLETED,task=S3L4
+489.87,SAR Drone 3,TASK_STARTED,task=S3L5; y=0.0; x=19.4->45.9
+524.78,SAR Drone 3,TASK_COMPLETED,task=S3L5
+524.78,SAR Drone 3,TASK_STARTED,task=S3L6; y=10.77; x=45.9->19.4
+561.3,SAR Drone 3,TASK_COMPLETED,task=S3L6
+561.3,SAR Drone 3,TASK_STARTED,task=S3L7; y=21.53; x=19.4->45.9
+596.19,SAR Drone 3,TASK_COMPLETED,task=S3L7
+596.19,SAR Drone 3,TASK_STARTED,task=S3L8; y=32.3; x=45.9->19.4
+632.71,SAR Drone 3,TASK_COMPLETED,task=S3L8
+632.71,SAR Drone 3,NO_WORK_LEFT,returning to base
+689.55,SAR Drone 3,LANDING_STARTED,battery=80.4
+721.47,SAR Drone 3,LANDED,"xy=(4.72, -5.48); battery=78.6"
+721.47,SAR Drone 3,MISSION_FINISHED,no tasks left for this drone

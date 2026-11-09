@@ -1,0 +1,56 @@
+Seed 606
+sar_drone_1: 63 frames, path 473 m, landed at 501.15 s
+sar_drone_2: 69 frames, path 481 m, landed at 501.28 s
+sar_drone_3: 56 frames, path 497 m, landed at 265.87 s
+
+Swarm:
+  TASK_COMPLETED: 27
+  LOW_BATTERY: 1
+  TASKS_TRANSFERRED: 1
+  TASKS_ACCEPTED: 2
+  TASKS_KEPT: 0
+  BATTERY_SWAPPED_SIMULATED: 1
+  TASKS_DONATED: 1
+  WORK_REQUESTED: 1
+  Lanes still pending at the end: 0
+  Smallest distance between two flying drones: 3.6 m (at 472 s, sar_drone_1 / sar_drone_2)
+  Collision-avoidance manoeuvres: 0, holds before the vehicle: 3, crashes: 0
+
+Coverage: 97.1 % of 100 x 100 m
+
+Alerts at the rescue vehicle: 6 (6 correct, 0 false)
+  Alert precision: 1.00
+  RGB alerts: 3 (3 correct)
+  THERMAL alerts: 1 (1 correct)
+  PHONE alerts: 2 (2 correct)
+  Localisation error: mean 0.79 m, max 1.71 m
+  Time to first correct alert: 77 s
+
+Thermal detections: 9 warm blobs in the frames
+  THERMAL FULL    : 2 / 2
+  THERMAL PARTIAL : 2 / 2
+  THERMAL HIDDEN  : 0 / 2
+  Thermal blobs not near any victim: 0
+  Thermal localisation error: mean 0.82 m
+
+Phones located by the vehicle: 6 of 6
+  SAR Phone 1 (FULL): 216 readings from SAR Drone 2 / SAR Drone 3, error 0.79 m, confirms alert #1
+  SAR Phone 6 (HIDDEN): 485 readings from SAR Drone 1 / SAR Drone 2 / SAR Drone 3, error 0.50 m, updates alert #4
+  SAR Phone 3 (PARTIAL): 243 readings from SAR Drone 1 / SAR Drone 2, error 1.22 m, confirms alert #2
+  SAR Phone 4 (PARTIAL): 204 readings from SAR Drone 1 / SAR Drone 2, error 0.72 m, confirms alert #5
+  SAR Phone 2 (FULL): 465 readings from SAR Drone 1 / SAR Drone 2 / SAR Drone 3, error 0.37 m, confirms alert #3
+  SAR Phone 5 (HIDDEN): 177 readings from SAR Drone 2 / SAR Drone 3, error 1.06 m, new alert #6
+  Phone localisation error: mean 0.78 m, max 1.22 m
+
+Detection by visibility (found / seen by camera / total):
+  FULL    : 2 / 2 / 2
+  PARTIAL : 2 / 2 / 2
+  HIDDEN  : 2 / 2 / 2
+
+Victims inside the camera view at least once:
+  SAR Victim 1 (FULL): 2 frame(s), first at 77 s by sar_drone_3 | FOUND (RGB_YOLOV8S_FINETUNED) by SAR Drone 3 at 77 s, error 0.8 m
+  SAR Victim 2 (FULL): 2 frame(s), first at 245 s by sar_drone_2 | FOUND (RGB_YOLOV8S_FINETUNED) by SAR Drone 2 at 245 s, error 0.1 m
+  SAR Victim 3 (PARTIAL): 2 frame(s), first at 245 s by sar_drone_1 | FOUND (THERMAL_BLOB) by SAR Drone 1 at 245 s, error 1.7 m
+  SAR Victim 4 (PARTIAL): 2 frame(s), first at 355 s by sar_drone_1 | FOUND (RGB_YOLOV8S_FINETUNED) by SAR Drone 1 at 355 s, error 0.6 m
+  SAR Victim 5 (HIDDEN): 1 frame(s), first at 84 s by sar_drone_2 | FOUND (PHONE_RSSI) by SAR Drone 2 at 698 s, error 1.1 m
+  SAR Victim 6 (HIDDEN): 2 frame(s), first at 425 s by sar_drone_3 | FOUND (PHONE_RSSI) by SAR Drone 3 at 276 s, error 0.5 m

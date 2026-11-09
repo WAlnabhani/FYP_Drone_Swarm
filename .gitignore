@@ -1,0 +1,27 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Pretrained COCO weights (downloaded automatically by Ultralytics when needed)
+yolov8m.pt
+yolov8s.pt
+yolov8n.pt
+
+# Files written while a mission is running
+webots_simulation/runtime/
+webots_simulation/results/mission_logs/
+
+# Images saved during the experiments (large; the logs and summaries are kept)
+webots_simulation/results/**/*.jpg
+webots_simulation/results/**/rgb_camera_samples/
+webots_simulation/results/**/rgb_rejection_diagnostics/
+
+# Webots project files
+webots_simulation/worlds/.*.wbproj
+
+# Editors and system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

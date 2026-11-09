@@ -1,0 +1,7 @@
+simulation_time_s,phone,readings,drones,estimated_x_m,estimated_y_m,fit_rms_db,result
+190.52,SAR Phone 4,201,SAR Drone 2 / SAR Drone 3,14.45,-41.56,3.04,confirms alert #1
+307.45,SAR Phone 6,239,SAR Drone 1 / SAR Drone 2 / SAR Drone 3,-8.82,3.44,3.02,new alert #2
+386.07,SAR Phone 2,165,SAR Drone 1 / SAR Drone 2,-18.39,18.88,3.05,confirms alert #3
+501.49,SAR Phone 1,209,SAR Drone 1 / SAR Drone 2 / SAR Drone 3,-32.79,32.57,2.81,confirms alert #5
+512.07,SAR Phone 3,256,SAR Drone 1 / SAR Drone 2 / SAR Drone 3,-19.61,26.9,3.02,confirms alert #4
+610.86,SAR Phone 5,181,SAR Drone 3,41.47,31.94,3.08,new alert #6
