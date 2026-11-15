@@ -28,7 +28,9 @@ SEND_INTERVAL = 2.0          # s between two batches sent to the vehicle
 
 
 class PhoneReceiver:
+    """Measures the signal strength of nearby phones and reports it to the rescue vehicle."""
     def __init__(self, robot, timestep, drone_name, inbox, seed):
+        """Enable the drone's radio receiver and prepare the reading batches."""
         self.receiver = robot.getDevice("phone receiver")
         if self.receiver is None:
             print(f"[{drone_name}] WARNING: no 'phone receiver' device; phone signals are not measured",
@@ -47,6 +49,10 @@ class PhoneReceiver:
         self.readings = 0
 
     def _packet(self):
+        """Return the text of the current radio packet (the phone ID).
+
+        The method name differs between Webots versions, so the available one is used.
+        """
         for read in ("getString", "getBytes", "getData"):
             if hasattr(self.receiver, read):
                 data = getattr(self.receiver, read)()
@@ -78,6 +84,7 @@ class PhoneReceiver:
             self._send()
 
     def _send(self):
+        """Send the collected readings to the rescue vehicle as one batch file."""
         self.sequence += 1
         path = self.inbox / f"rssi_{self.tag}_{self.sequence:05d}.json"
         temp = path.with_suffix(".tmp")

@@ -55,11 +55,14 @@ YOLO_CONF = 0.10           # low on purpose, to also see weak detections
 
 
 def clamp(value, low, high):
+    """Limit a value to the range [low, high]."""
     return max(low, min(value, high))
 
 
 class PerceptionProbe:
+    """Test drone that checks the pretrained YOLOv8 model on Webots victims at several altitudes."""
     def __init__(self):
+        """Set up the sensors, motors, camera and the pretrained detector."""
         self.robot = Robot()
         self.timestep = int(self.robot.getBasicTimeStep())
 
@@ -103,6 +106,7 @@ class PerceptionProbe:
             return None
 
     def build_tasks(self, truth):
+        """Build the list of (victim, altitude) pairs to test from the test plan."""
         groups = {}
         for victim in truth["victims"]:
             groups.setdefault(victim["visibility"], []).append(victim)
@@ -130,6 +134,7 @@ class PerceptionProbe:
         return roll_d, pitch_d, math.hypot(ex, ey)
 
     def set_motors(self, roll, pitch, altitude, roll_rate, pitch_rate, roll_d, pitch_d):
+        """Attitude and altitude control (from the Webots Mavic 2 Pro example)."""
         roll_input = K_ROLL_P * clamp(roll, -1, 1) + roll_rate + roll_d
         pitch_input = K_PITCH_P * clamp(pitch, -1, 1) + pitch_rate + pitch_d
         yaw_input = 0.0
@@ -144,6 +149,7 @@ class PerceptionProbe:
         self.motors[3].setVelocity(base - yaw_input - pitch_input + roll_input)
 
     def capture(self, victim, target_altitude, x, y, altitude):
+        """Run the detector on the current frame in four rotations and log the best result."""
         width, height = self.camera.getWidth(), self.camera.getHeight()
         frame = np.frombuffer(self.camera.getImage(), np.uint8)
         frame = frame.reshape((height, width, 4))[:, :, :3].copy()
@@ -186,6 +192,7 @@ class PerceptionProbe:
               flush=True)
 
     def run(self):
+        """Fly over each test victim at each altitude and record the detection results."""
         start_wall_time = time.time()
         truth = None
         task_index = 0

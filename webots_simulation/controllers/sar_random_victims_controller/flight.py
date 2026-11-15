@@ -35,15 +35,19 @@ MOTOR_NAMES = ["front left propeller", "front right propeller",
 
 
 def clamp(value, low, high):
+    """Limit a value to the range [low, high]."""
     return max(low, min(value, high))
 
 
 def wrap_angle(angle):
+    """Wrap an angle to the range [-pi, pi)."""
     return (angle + math.pi) % (2 * math.pi) - math.pi
 
 
 class Flight:
+    """Low-level controller: holds altitude and heading and tracks a horizontal velocity."""
     def __init__(self, robot, timestep):
+        """Enable the IMU, GPS and gyro and put the four motors in velocity mode."""
         self.dt = timestep / 1000.0
         self.imu = robot.getDevice("inertial unit")
         self.gps = robot.getDevice("gps")
@@ -64,6 +68,7 @@ class Flight:
         self._forward_cmd = self._left_cmd = 0.0
 
     def read_sensors(self):
+        """Update position, attitude and a filtered horizontal speed from the sensors."""
         self.roll, self.pitch, self.yaw = self.imu.getRollPitchYaw()
         self.x, self.y, self.altitude = self.gps.getValues()
         if self._last_xy is not None:
@@ -117,6 +122,7 @@ class Flight:
         return abs(self.roll) > 1.0 or abs(self.pitch) > 1.0
 
     def stop_motors(self):
+        """Stop all propellers (used on the ground and after a crash)."""
         self._forward_cmd = self._left_cmd = 0.0
         for motor in self.motors:
             motor.setVelocity(0.0)

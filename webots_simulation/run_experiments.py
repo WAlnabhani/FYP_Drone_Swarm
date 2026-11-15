@@ -78,6 +78,7 @@ def mission_end(log_dir):
 
 
 def run_once(webots, seed, out_dir, night=False):
+    """Run one complete mission in Webots (fast mode) with the given seed and save its results."""
     env = dict(os.environ, SAR_VICTIM_SEED=str(seed), SAR_BATCH="1", SAR_NIGHT="1" if night else "0")
     console = out_dir / "console.txt"
     for folder in ("rgb_evidence", "thermal_evidence"):     # images of earlier runs are already saved
@@ -112,6 +113,7 @@ def run_once(webots, seed, out_dir, night=False):
 
 
 def main():
+    """Run a batch of missions, one per seed, and write a summary CSV of all runs."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--seeds", type=int, nargs="+", default=DEFAULT_SEEDS)
     parser.add_argument("--webots", type=Path, default=DEFAULT_WEBOTS)

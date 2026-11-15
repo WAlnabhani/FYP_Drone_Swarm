@@ -32,7 +32,9 @@ SAME_PERSON_RADIUS = 3.0     # m; closer reports from this drone are the same pe
 
 
 class ThermalCamera:
+    """Simulated thermal camera of one drone that reports warm bodies to the rescue vehicle."""
     def __init__(self, robot, timestep, drone_name, scenario, evidence_dir, inbox, log_file, seed):
+        """Enable the camera with recognition segmentation and prepare the log and folders."""
         self.camera = robot.getDevice("thermal camera")
         self.drone = drone_name
         self.tag = drone_name.lower().replace(" ", "_")
@@ -120,6 +122,7 @@ class ThermalCamera:
         return len(blobs)
 
     def send_alert(self, now, gx, gy, confidence, evidence):
+        """Write one unverified "warm body" alert to the rescue vehicle's inbox."""
         self.sequence += 1
         event_id = f"{self.scenario}_{self.tag}_thermal_{self.sequence:03d}_{int(now * 1000)}"
         packet = {

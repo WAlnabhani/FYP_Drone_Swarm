@@ -77,6 +77,7 @@ KEEP_OUT = [                      # (centre, radius): vehicle and landing pads
 
 
 def arena_half_size(robot):
+    """Half the width and length (m) of the search area, read from the world file."""
     children = robot.getRoot().getField("children")
     for i in range(children.getCount()):
         node = children.getMFNode(i)
@@ -137,6 +138,10 @@ def mission_finished(swarm_folder, now):
 
 
 def main():
+    """Prepare one run: choose the seed, the low-battery drone and the starting charges,
+    place the victims, debris and phones at random, and save the ground truth
+    for the evaluation only (it is never sent to the drones).
+    """
     robot = Supervisor()
     timestep = int(robot.getBasicTimeStep())
 

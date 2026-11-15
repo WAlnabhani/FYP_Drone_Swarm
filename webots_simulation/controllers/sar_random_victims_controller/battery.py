@@ -15,10 +15,13 @@ LANDING_TIME = 90.0       # s to land from 10 m, including waiting for the pad a
 
 
 class Battery:
+    """Simulated battery charge of one drone, in percent."""
     def __init__(self, percent):
+        """Start with the given charge (%)."""
         self.percent = float(percent)
 
     def drain(self, seconds, metres):
+        """Reduce the charge for the time spent in the air and the distance flown."""
         self.percent = max(0.0, self.percent - HOVER_DRAIN * seconds - MOVE_DRAIN * metres)
 
     @staticmethod
@@ -28,7 +31,9 @@ class Battery:
         return RESERVE + HOVER_DRAIN * flight_time + MOVE_DRAIN * distance_home
 
     def must_return(self, distance_home):
+        """True when the charge left is just enough to fly home, land and keep the reserve."""
         return self.percent <= self.needed_to_return(distance_home)
 
     def replace(self):
+        """Simulated battery swap at the rescue vehicle: back to 100 %."""
         self.percent = 100.0

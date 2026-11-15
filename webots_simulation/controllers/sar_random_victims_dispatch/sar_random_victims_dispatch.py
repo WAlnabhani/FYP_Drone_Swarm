@@ -106,6 +106,7 @@ def surrounded(readings, x, y):
 
 
 def add_alert(now, drone, x, y, confidence, status, source, coordinate_system, evidence):
+    """Store a new unique alert and append it to the alerts CSV; returns its alert number."""
     unique_alerts.append((x, y))
     index = len(unique_alerts)
     row = [now, index, drone, x, y, confidence, status, source, coordinate_system, evidence]
@@ -133,6 +134,7 @@ def update_alert(index, x, y):
 
 
 def log_phone(now, phone_id, phone, x, y, rms, result):
+    """Log the estimated position of one phone; returns the drones that heard it."""
     drones = sorted({m['drone'] for m in phone['readings']})
     with phone_path.open('a', newline='', encoding='utf-8') as file:
         csv.writer(file).writerow([round(now, 2), phone_id, len(phone['readings']),

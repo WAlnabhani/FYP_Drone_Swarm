@@ -25,7 +25,9 @@ SAME_PERSON_RADIUS = 3.0   # m; closer reports from this drone are treated as th
 
 
 class Detector:
+    """RGB victim detector of one drone (fine-tuned YOLOv8s + ground localisation)."""
     def __init__(self, camera, drone_name, scenario, evidence_dir):
+        """Load the fine-tuned model and prepare the camera geometry and output folders."""
         from ultralytics import YOLO
 
         self.camera = camera
@@ -76,6 +78,7 @@ class Detector:
         return len(result.boxes), len(alerts), inference_ms
 
     def send_alert(self, now, gx, gy, confidence, evidence):
+        """Write one unverified "possible person" alert to the rescue vehicle's inbox."""
         self.sequence += 1
         tag = self.drone.lower().replace(" ", "_")
         event_id = f"{self.scenario}_{tag}_{self.sequence:03d}_{int(now * 1000)}"

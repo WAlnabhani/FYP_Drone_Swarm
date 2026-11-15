@@ -79,7 +79,9 @@ GROUNDED_WITH_TASKS = ("RETURN", "LAND", "SWAP")
 
 
 class SarDrone:
+    """One search drone: flies its lanes, detects victims, manages its battery and coordinates with the swarm."""
     def __init__(self):
+        """Set up the flight controller, sensors (RGB, thermal, phone), battery, swarm link and log files."""
         self.robot = Robot()
         self.timestep = int(self.robot.getBasicTimeStep())
         self.dt = self.timestep / 1000.0
@@ -135,15 +137,18 @@ class SarDrone:
     # ---------------------------------------------------------------- logging
     @staticmethod
     def _new_csv(path, header):
+        """Create a CSV log file with its header row."""
         with path.open("w", newline="", encoding="utf-8") as file:
             csv.writer(file).writerow(header)
 
     @staticmethod
     def _append(path, row):
+        """Append one row to a CSV log file."""
         with path.open("a", newline="", encoding="utf-8") as file:
             csv.writer(file).writerow(row)
 
     def event(self, name, details=""):
+        """Log a mission event (e.g. LOW_BATTERY, LANDED) to the events file and the console."""
         self._append(self.events_file, [round(self.robot.getTime(), 2), self.name, name, details])
         print(f"[{self.name}] {name} {details}", flush=True)
 
@@ -222,6 +227,7 @@ class SarDrone:
         return [(lx, ly, SEARCH_ALTITUDE, TRANSIT_SPEED, False) for lx, ly in legs + [(x, y)]]
 
     def start_task(self, task):
+        """Start a lane: fly to its start point, then sweep it at search altitude and speed."""
         self.current = task
         self.legs = self.legs_to(task["x0"], task["y"])
         self.legs.append((task["x1"], task["y"], SEARCH_ALTITUDE, SEARCH_SPEED, True))
@@ -229,6 +235,7 @@ class SarDrone:
                                    f"x={task['x0']:.1f}->{task['x1']:.1f}")
 
     def go_home(self):
+        """Drop the current lane and fly back to this drone's landing pad."""
         pad = self.cfg["pad"]
         self.current = None
         self.legs = self.legs_to(pad[0], pad[1])
@@ -236,6 +243,7 @@ class SarDrone:
 
     # ----------------------------------------------------- coordination
     def pending_count(self):
+        """Number of lanes this drone still has to fly (queued plus current)."""
         return len(self.queue) + (1 if self.current else 0)
 
     def remaining_tasks(self):
@@ -250,6 +258,11 @@ class SarDrone:
         return tasks + self.queue
 
     def exchange_messages(self, now):
+        """Publish this drone's status and handle messages from the other drones.
+
+        Incoming lane hand-overs are added to the queue, and work requests are
+        answered with lanes that have not been started yet.
+        """
         f = self.flight
         self.swarm.publish_status({
             "drone": self.name, "time": round(now, 2), "state": self.state,
@@ -325,9 +338,15 @@ class SarDrone:
         return returned
 
     def fresh_partners(self, now):
+        """Status of the other drones that was updated in the last 3 seconds."""
         return [s for s in self.swarm.others() if abs(now - s["time"]) < 3.0]
 
     def hand_over_and_return(self, now):
+        """Low battery: hand the remaining lanes to the best partner, then fly home.
+
+        A drone in the neighbouring column is preferred, then the one with the most
+        charge left (minus a penalty for distance).
+        """
         self.battery_return = True
         tasks = self.remaining_tasks()
         need = Battery.needed_to_return(self.distance_home())
@@ -350,6 +369,7 @@ class SarDrone:
         self.go_home()
 
     def sweeping(self):
+        """True while the drone is flying along a lane (when camera frames are analysed)."""
         return self.state == "WORK" and bool(self.legs) and self.legs[0][4]
 
     def has_right_of_way(self, s):
@@ -453,6 +473,7 @@ class SarDrone:
                 or (s["state"] in GROUNDED_WITH_TASKS and s["pending"] >= 1)]
 
     def request_work(self, now):
+        """Ask another drone for unstarted lanes; go home if nobody has any left."""
         donors = self.possible_donors(now)
         if not donors or self.requests_sent >= 2:
             self.event("NO_WORK_LEFT", "returning to base")
@@ -466,11 +487,13 @@ class SarDrone:
         self.event("WORK_REQUESTED", f"from={donor['drone']}; own lanes it holds")
 
     def distance_home(self):
+        """Horizontal distance from the drone to its landing pad (m)."""
         pad = self.cfg["pad"]
         return math.hypot(pad[0] - self.flight.x, pad[1] - self.flight.y)
 
     # ----------------------------------------------------------- states
     def step_work(self, now):
+        """One control step of the search: follow the current leg or start the next lane."""
         if not self.legs:
             if self.current is not None:
                 self.event("TASK_COMPLETED", f"task={self.current['id']}")
@@ -491,6 +514,7 @@ class SarDrone:
             self.take_frame(now)
 
     def take_frame(self, now):
+        """Analyse one camera frame (RGB and thermal) and log where it was taken."""
         f = self.flight
         across, along = coverage.footprint(f.altitude, self.camera.getFov(),
                                            self.camera.getWidth(), self.camera.getHeight())
@@ -502,6 +526,7 @@ class SarDrone:
                                         boxes, alerts, round(inference_ms)])
 
     def step_land(self, now):
+        """One control step of the landing; starts the battery swap when needed."""
         f = self.flight
         pad = self.cfg["pad"]
         rate = LANDING_RATE if f.altitude > 2.0 else TOUCHDOWN_RATE
@@ -523,6 +548,7 @@ class SarDrone:
                 self.event("MISSION_FINISHED", "no tasks left for this drone")
 
     def step_swap(self, now):
+        """Wait for the simulated battery swap, then rejoin the mission or finish."""
         self.flight.stop_motors()
         if now < self.swap_until:
             return
@@ -536,6 +562,7 @@ class SarDrone:
         self.wait_for_clearance(now)
 
     def wait_for_clearance(self, now):
+        """Wait on the pad until the area above it is free for take-off."""
         self.state = "CLEARANCE"
         self.clearance_since = now
 
@@ -580,12 +607,14 @@ class SarDrone:
                        for s in self.partners)
 
     def hold(self, reason):
+        """Hover in place (e.g. while another drone takes off or lands nearby)."""
         if not self.holding:
             self.holding = True
             self.event("HOLDING", reason)
         self.flight.update(0.0, 0.0)
 
     def log_flight(self, now):
+        """Write the drone's position, state and battery to the flight log once per second."""
         if now < self.next_log_time:
             return
         self.next_log_time = now + 1.0
@@ -596,6 +625,7 @@ class SarDrone:
             self.current["id"] if self.current else ""])
 
     def run(self):
+        """Main loop: read the sensors and run the step of the current state until the simulation ends."""
         while self.robot.step(self.timestep) != -1:
             now = self.robot.getTime()
             f = self.flight

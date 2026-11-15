@@ -30,6 +30,7 @@ DRONES = ["sar_drone_1", "sar_drone_2", "sar_drone_3"]
 
 
 def read_csv(path):
+    """Read a CSV log file into a list of dictionaries."""
     with path.open(encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
@@ -45,6 +46,12 @@ def inside_footprint(px, py, frame):
 
 
 def main():
+    """Compare the mission logs with the ground truth and print all evaluation metrics.
+
+    Computes coverage, swarm events, separation between drones, alert precision,
+    localisation error, time to the first correct alert, thermal and phone
+    results, and which victims were seen and found.
+    """
     centres = np.arange(-AREA_HALF + CELL / 2, AREA_HALF, CELL)
     gx, gy = np.meshgrid(centres, centres)
     seen = np.zeros(gx.shape, dtype=bool)

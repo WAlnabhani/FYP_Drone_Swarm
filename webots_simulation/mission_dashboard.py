@@ -56,6 +56,7 @@ def read_rows(path):
 
 
 def number(text, default=0.0):
+    """Convert text to a float, or return the default if it is not a number."""
     try:
         return float(text)
     except (TypeError, ValueError):
@@ -63,6 +64,7 @@ def number(text, default=0.0):
 
 
 def list_runs():
+    """List the live simulation and every saved experiment run for the run selector."""
     runs = [{"id": "live", "label": "Live simulation"}]
     for folder in sorted(EXPERIMENTS.glob("*/seed_*"), reverse=True):
         if not (folder / "mission_logs").is_dir():
@@ -78,6 +80,7 @@ def list_runs():
 
 
 def log_folder(run_id):
+    """Folder of the mission logs for a run id, or None if the id is unknown."""
     if run_id == "live":
         return LIVE_LOGS
     if run_id in {r["id"] for r in list_runs()}:
@@ -98,6 +101,9 @@ def lane_geometry(events):
 
 
 def load_mission(folder):
+    """Read the logs of one mission and build the data shown on the dashboard
+    (drone tracks, lanes, batteries, events and alerts).
+    """
     footprint = [12.86, 7.24]
     drones, events = [], []
     for name in DRONES:
@@ -167,7 +173,9 @@ COORDINATE_PATTERNS = [
 def expand_short_link(url):
     """Follow a maps.app.goo.gl share link to the full Google Maps address."""
     class NoRedirect(urllib.request.HTTPRedirectHandler):
+        """URL handler that refuses redirects (the place search must not be redirected)."""
         def redirect_request(self, *args):
+            """Refuse every redirect."""
             return None
 
     opener = urllib.request.build_opener(NoRedirect)
@@ -212,7 +220,9 @@ def search_place(name):
 
 
 class Handler(BaseHTTPRequestHandler):
+    """Web server of the dashboard: serves the page and its JSON API."""
     def do_GET(self):
+        """Answer a GET request: the page itself or one of the /api/... endpoints."""
         url = urlparse(self.path)
         query = {k: v[0] for k, v in parse_qs(url.query).items()}
         if url.path == "/":
@@ -263,6 +273,7 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(json.dumps(location).encode(), "application/json")
 
     def reply(self, body, content_type):
+        """Send a successful response with the given body and content type."""
         self.send_response(200)
         self.send_header("Content-Type", content_type)
         self.send_header("Cache-Control", "no-store")
@@ -271,6 +282,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def log_message(self, *args):
+        """Silence the default per-request console log."""
         pass
 
 
@@ -907,6 +919,7 @@ setInterval(() => { if (runId === 'live') load(); }, 1000);
 
 
 def main():
+    """Start the dashboard web server on localhost and open it in the browser."""
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     url = f"http://localhost:{PORT}"
     print(f"Mission dashboard running at {url}  (Ctrl+C to stop)")

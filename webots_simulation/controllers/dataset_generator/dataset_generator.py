@@ -59,6 +59,7 @@ MIN_BOX_PX = 8
 
 
 def lying_rotation(heading):
+    """Axis-angle rotation that lays a pedestrian model flat on the ground with the given heading."""
     c, s = math.cos(heading), math.sin(heading)
     angle = math.acos(max(-1.0, min(1.0, (c - 1.0) / 2.0)))
     norm = 2.0 * math.sin(angle)
@@ -90,6 +91,10 @@ def project(point, cam, yaw, focal, width, height):
 
 
 def main():
+    """Generate the synthetic training images: random scenes of lying people (some
+    partially covered), a nadir image from a random altitude, and exact YOLO labels
+    computed from the known positions.
+    """
     robot = Supervisor()
     timestep = int(robot.getBasicTimeStep())
     rng = random.Random(SEED)
